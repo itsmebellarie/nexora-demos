@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Concept demo: The Learners&#x27; Club (by Nexora Digital)</title>
+<style>
+:root{--a:#4338ca;--bg:#f6f7f9;--fg:#111827;--mut:#6b7280;--b:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+#banner{position:sticky;top:0;z-index:50;background:#111827;color:#fff;padding:10px 14px;text-align:center;font-size:14px;font-weight:600;border-bottom:3px solid #f59e0b}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:28px;margin:.2em 0}h2{font-size:20px;margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
+.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:18px;margin:16px 0}
+.hero{background:linear-gradient(135deg,var(--a),#111827);color:#fff;border-radius:16px;padding:26px;margin-top:16px}.hero p{opacity:.9;margin:.3em 0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opt{border:2px solid var(--b);background:#fff;border-radius:12px;padding:12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.opt:hover{border-color:var(--a)}.opt.sel{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,white);font-weight:600}
+.opt[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.slots .opt{padding:8px;text-align:center}
+label{display:block;font-size:14px;margin:10px 0 4px;font-weight:600}input,textarea,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.btn{background:var(--a);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}.btn.sec{background:#e5e7eb;color:#111}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pill{background:#eef2f7;border-radius:99px;padding:3px 10px;font-size:13px}
+.chat{background:#e7efe6;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+.msg{max-width:84%;padding:8px 12px;border-radius:12px;font-size:14px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08)}.msg.me{align-self:flex-end;background:#d9fdd3}.msg small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--b);text-align:left}.tag{padding:2px 8px;border-radius:99px;font-size:12px;background:#e5e7eb}.tag.g{background:#dcfce7}.tag.y{background:#fef3c7}
+.hide{display:none}video{width:100%;border-radius:12px;background:#000}details{margin-top:8px}
+.track{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.track .pill.on{background:var(--a);color:#fff}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
+</style></head><body>
+<div id="banner">Concept demo prepared by Nexora Digital, not affiliated with or operated by The Learners&#x27; Club. Not a live booking system.</div>
+<main>
+<section class="hero"><div class="mut" style="color:#cbd5e1">Concept demo for The Learners&#x27; Club</div><h1>The Learners&#x27; Club</h1><p>Online trial-class booking with automatic reminders and enrolment follow-up</p><p class="mut" style="color:#cbd5e1">Dummy data only. Nothing you type here is sent or stored anywhere.</p></section>
+<section class="card" id="videosec"><h2>2-minute walkthrough video</h2>
+<video id="wv" controls preload="metadata" playsinline poster="video/poster.jpg"><source src="video/walkthrough.mp4" type="video/mp4">Your browser can't play this video. <a href="video/walkthrough.mp4">Download it</a>.</video>
+<details><summary>Captions as text</summary><ol><li>Concept demo: free-trial self-booking with automatic reminders</li><li>1. Parent picks a trial class (from the centre&#x27;s public subjects/timetable)</li><li>2. See the next date and seats left (dummy numbers)</li><li>3. Dummy details only: nothing is submitted anywhere</li><li>4. Instant confirmation (simulated)</li><li>Automatic reminders, a feedback message and an enrolment follow-up</li><li>5. Staff inbox: trial requests arrive structured (dummy data)</li><li>6. Enquiry auto-reply answers common questions instantly</li><li>This is a concept demo, not a live booking system</li></ol></details></section>
+<section class="card" id="flow"></section>
+<section class="card"><h2>Enquiry auto-reply (demo)</h2><p class="mut">Try a question. The reply is generated from the public facts used on this page.</p>
+<div class="chat" id="qchat"><div class="msg">Hi! Ask about opening hours, location, services or how to book.<small>auto-reply · demo</small></div></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="q-input" placeholder="e.g. What are your opening hours?" aria-label="Question"><button class="btn" id="q-send" type="button">Send</button></div>
+<div class="steps" style="margin-top:8px"><button class="pill opt" data-q="What are your opening hours?" type="button">Opening hours</button><button class="pill opt" data-q="Where are you located?" type="button">Location</button><button class="pill opt" data-q="What services do you offer?" type="button">Services</button></div></section>
+<section class="card" id="staffsec"><h2>Centre admin inbox (dummy data)</h2><p class="mut">What staff would see: every request arrives structured, with an automatic status.</p>
+<table id="staff"><thead><tr><th>Ref</th><th>Request</th><th>When</th><th>Status</th></tr></thead><tbody></tbody></table></section>
+<section class="card"><h2>About this concept</h2><ul><li>Prepared by Nexora Digital as an example of what could be built. Small-group PSLE tuition in Bukit Timah (public site).</li><li>Subjects from the public site: PSLE English, Math, Chinese and Science, small groups of 3 to 6. The centre does not publish a timetable on its homepage, so the time slots here are EXAMPLES.</li><li>No logos, photos or text copied from the business's site beyond names of services and published opening hours. Sample patients/customers, phone numbers and reference numbers are made up.</li><li>Forms here do not submit anywhere. There is no real booking, messaging or reminder service behind this page.</li></ul></section>
+<footer>Concept demo prepared by Nexora Digital, not affiliated with or operated by The Learners&#x27; Club. Not a live booking system.</footer>
+</main>
+<script>
+const CFG={"type": "tuition", "name": "The Learners' Club", "services": [], "branches": [], "classes": [{"l": "PSLE English (example slot)", "d": 6, "s": "09:00", "e": "10:30"}, {"l": "PSLE Math (example slot)", "d": 6, "s": "11:00", "e": "12:30"}, {"l": "PSLE Chinese (example slot)", "d": 0, "s": "10:00", "e": "11:30"}, {"l": "PSLE Science (example slot)", "d": 0, "s": "12:00", "e": "13:30"}], "faq": {"hours": "Class times follow the timetable: pick a trial class above to see its day and time.", "where": "Please see the centre's website for its address (demo does not store location data).", "services": "Subjects on the public site: PSLE Chinese, PSLE English, PSLE Math, PSLE Science.", "book": "Choose a trial class above and fill in the dummy form. You would get an instant confirmation and reminders.", "price": "Trial fees and class fees are set by the centre (not shown in this demo).", "other": "Thanks for your message! A team member would reply during office hours (demo auto-reply)."}, "seedRows": [["DEMO-1041", "Trial \u00b7 sample class", "sample date", "Attended: enrolment link sent", "g"], ["DEMO-1042", "Trial \u00b7 sample class", "sample date", "Reminders scheduled", ""]], "followup": ""};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const pad=n=>String(n).padStart(2,'0');
+const fmtD=d=>DN[d.getDay()]+' '+d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});
+const t12=t=>{let[h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+pad(m):'')+(h<12?'am':'pm')};
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)}
+function ref(){return 'DEMO-'+(1000+Math.floor(Math.random()*8999))}
+function addMsg(box,text,me,meta){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML=text+'<small>'+(meta||'')+'</small>';box.appendChild(d);box.scrollTop=box.scrollHeight}
+const staff=$('#staff tbody');
+function addStaff(r,req,when,st,cls,top){const tr=document.createElement('tr');tr.innerHTML=`<td>${r}</td><td>${req}</td><td>${when}</td><td><span class="tag ${cls||''}">${st}</span></td>`;top?staff.prepend(tr):staff.appendChild(tr);}
+function openRanges(br,date){return br.hours.filter(h=>h[0].includes(date.getDay()))}
+function slotsFor(br,date,step){const out=[];for(const[,o,c] of openRanges(br,date)){let[h,m]=o.split(':').map(Number),[ch,cm]=c.split(':').map(Number);let cur=h*60+m,end=ch*60+cm;while(cur+step<=end){out.push(pad(Math.floor(cur/60))+':'+pad(cur%60));cur+=step}}return out}
+function nextOpenDays(br,n){const o=[];const d=new Date();d.setHours(0,0,0,0);for(let i=1;o.length<n&&i<30;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(openRanges(br,x).length)o.push(x)}return o}
+function sel(group,btn){$$('.opt',group).forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+const flow=$('#flow'),st={};
+const FAQ=k=>{k=k.toLowerCase();
+ if(/hour|open|close|time/.test(k))return CFG.faq.hours; if(/where|locat|address|find|direction/.test(k))return CFG.faq.where; if(/service|offer|treat|do you|class|subject/.test(k))return CFG.faq.services;
+ if(/book|appoint|slot|trial|quote|reserve/.test(k))return CFG.faq.book; if(/price|cost|fee|how much/.test(k))return CFG.faq.price;
+ return CFG.faq.other};
+$('#q-send').onclick=()=>{const v=$('#q-input').value.trim();if(!v)return;addMsg($('#qchat'),v,true,'you · demo');setTimeout(()=>addMsg($('#qchat'),FAQ(v),false,'auto-reply · instant · demo'),500);$('#q-input').value=''};
+$('#q-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('#q-send').click()});
+$$('[data-q]').forEach(b=>b.onclick=()=>{$('#q-input').value=b.dataset.q;$('#q-send').click()});
+function detailsForm(extra){return `<h3>Your details (dummy)</h3><p class="mut">Pre-filled with made-up data. Please do not type real personal details: nothing is sent anywhere.</p>
+<form id="bk-form" onsubmit="return false" autocomplete="off"><label for="f-name">Name</label><input id="f-name" value="Demo Person" maxlength="40">
+<label for="f-phone">Mobile (dummy)</label><input id="f-phone" value="9123 4567" maxlength="12">${extra||''}
+<label style="font-weight:400"><input type="checkbox" checked style="width:auto"> I agree to demo reminders (PDPA consent wording would appear here)</label>
+<p><button class="btn" id="bk-submit" type="submit">Request booking (demo)</button></p></form><div id="confirm" class="hide"></div>`}
+function seed(){CFG.seedRows.forEach(r=>addStaff(...r))}
+function clinicFlow(){
+ flow.innerHTML=`<h2>Book an appointment</h2><div class="steps"><span class="pill">1 Service</span><span class="pill">2 ${CFG.branches.length>1?'Branch':'Clinic'}</span><span class="pill">3 Day</span><span class="pill">4 Time</span><span class="pill">5 Details</span></div>
+ <h3>1. What do you need?</h3><div class="grid" id="svcs"></div><h3>2. ${CFG.branches.length>1?'Choose branch / practitioner':'Clinic'}</h3><div class="grid" id="brs"></div><p class="mut" id="brh"></p>
+ <h3>3. Choose a day</h3><div class="grid" id="days"></div><h3>4. Choose a time</h3><div class="slots" id="slots"><span class="mut">Pick a day first.</span></div><div id="formwrap" class="hide"></div>`;
+ CFG.services.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='opt svc';b.textContent=s;b.onclick=()=>{st.svc=s;sel($('#svcs'),b)};$('#svcs').appendChild(b)});
+ CFG.branches.forEach((br,i)=>{const b=document.createElement('button');b.type='button';b.className='opt branch';b.innerHTML=`${br.name}<br><span class="mut">${br.address}</span>`;b.onclick=()=>{st.br=br;sel($('#brs'),b);$('#brh').textContent='Opening hours (public): '+br.hoursText;days()};$('#brs').appendChild(b)});
+ if(CFG.branches.length===1)$('.branch').click();
+ function days(){const g=$('#days');g.innerHTML='';st.date=null;$('#slots').innerHTML='<span class="mut">Pick a day first.</span>';nextOpenDays(st.br,7).forEach(d=>{const b=document.createElement('button');b.type='button';b.className='opt day';b.textContent=fmtD(d);b.onclick=()=>{st.date=d;sel(g,b);slots()};g.appendChild(b)})}
+ function slots(){const g=$('#slots');g.innerHTML='';const ds=st.date.toISOString().slice(0,10);slotsFor(st.br,st.date,30).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='opt slot';b.textContent=t12(t);if(hash(st.br.name+ds+t)%100<35){b.disabled=true;b.title='Already taken (demo)'}b.onclick=()=>{st.t=t;sel(g,b);form()};g.appendChild(b)})}
+ function form(){const w=$('#formwrap');w.classList.remove('hide');w.innerHTML=detailsForm();$('#bk-form').onsubmit=e=>{e.preventDefault();done();return false};}
+ function done(){if(!st.svc){alert('Demo: please choose a service first.');return}const r=ref(),when=fmtD(st.date)+', '+t12(st.t),nm=$('#f-name').value||'Demo Person';
+  const c=$('#confirm');c.classList.remove('hide');c.innerHTML=`<h3>Request received (simulated)</h3><p><b>${r}</b> · ${st.svc} · ${st.br.name} · ${when}</p><p class="mut">Below: the automatic messages the patient would receive on WhatsApp/email.</p><div class="chat" id="wa"></div>`;
+  const wa=$('#wa');addMsg(wa,`Hi ${nm.split(' ')[0]}, we've received your request for <b>${st.svc}</b> at <b>${st.br.name}</b> on <b>${when}</b>. Ref ${r}. We'll confirm shortly if anything changes.`,false,'instant · auto-reply');
+  setTimeout(()=>addMsg(wa,`Reminder (24h before): your appointment is tomorrow at ${t12(st.t)}. Reply <b>1</b> to confirm, <b>2</b> to reschedule.`,false,'automatic reminder'),700);
+  setTimeout(()=>addMsg(wa,'1',true,'patient reply'),1400);setTimeout(()=>addMsg(wa,'Thanks, you are confirmed. See you soon!',false,'auto-reply'),2000);
+  setTimeout(()=>addMsg(wa,CFG.followup,false,'automatic follow-up (after visit)'),2700);
+  addStaff(r,`${st.svc} · ${st.br.name}`,when,'Confirmed by patient (auto)','g',true);c.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+function tuitionFlow(){
+ flow.innerHTML=`<h2>Book a free trial class</h2><div class="steps"><span class="pill">1 Class</span><span class="pill">2 Details</span></div><h3>1. Choose a trial class</h3><div class="grid" id="cls"></div><div id="formwrap" class="hide"></div>`;
+ const today=new Date();today.setHours(0,0,0,0);
+ CFG.classes.forEach(c=>{let d=new Date(today);d.setDate(d.getDate()+1);while(d.getDay()!==c.d)d.setDate(d.getDate()+1);const seats=1+hash(c.l+c.d+c.s)%5;const b=document.createElement('button');b.type='button';b.className='opt cls';b.innerHTML=`<b>${c.l}</b><br>${fmtD(d)} · ${t12(c.s)}-${t12(c.e)}<br><span class="mut">${seats} seat${seats>1?'s':''} left (demo)</span>`;
+  b.onclick=()=>{st.c=c;st.d=d;sel($('#cls'),b);const w=$('#formwrap');w.classList.remove('hide');w.innerHTML=detailsForm(`<label for="f-child">Child's level (dummy)</label><input id="f-child" value="${c.l}">`);$('#bk-form').onsubmit=e=>{e.preventDefault();done();return false}};$('#cls').appendChild(b)});
+ function done(){const r=ref(),c=st.c,when=fmtD(st.d)+', '+t12(c.s),nm=$('#f-name').value||'Demo Parent';
+  const el=$('#confirm');el.classList.remove('hide');el.innerHTML=`<h3>Trial booked (simulated)</h3><p><b>${r}</b> · ${c.l} · ${when}</p><p class="mut">Automatic messages the parent would receive (WhatsApp/email):</p><div class="chat" id="wa"></div>`;
+  const wa=$('#wa');addMsg(wa,`Hi ${nm.split(' ')[0]}, your free trial for <b>${c.l}</b> is booked for <b>${when}</b>. Ref ${r}.`,false,'instant · auto-reply');
+  setTimeout(()=>addMsg(wa,'Reminder (2 days before): trial class on '+when+'. Reply <b>1</b> to confirm, <b>2</b> to change.',false,'automatic reminder'),700);
+  setTimeout(()=>addMsg(wa,'Reminder (2 hours before): see you at '+t12(c.s)+'!',false,'automatic reminder'),1400);
+  setTimeout(()=>addMsg(wa,'After the trial: a short feedback note from the teacher and a link to enrol (demo).',false,'automatic follow-up'),2100);
+  setTimeout(()=>addMsg(wa,'3 days later: "Would you like to hold a seat from next week?" (demo nudge, sent only if not yet enrolled)',false,'automatic nudge'),2800);
+  addStaff(r,`Trial · ${c.l}`,when,'Reminders scheduled','g',true);el.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+function workshopFlow(){
+ flow.innerHTML=`<h2>Request a quote / booking</h2><div class="steps"><span class="pill">1 Service</span><span class="pill">2 Vehicle</span><span class="pill">3 Day &amp; time</span><span class="pill">4 Details</span></div>
+ <h3>1. What does your vehicle need?</h3><div class="grid" id="svcs"></div><h3>2. Vehicle (dummy)</h3><div class="grid"><div><label for="f-make">Make &amp; model</label><input id="f-make" value="Demo Make Model X"></div><div><label for="f-plate">Plate (dummy)</label><input id="f-plate" value="SXX0000X"></div></div>
+ <label for="f-issue">What's happening?</label><textarea id="f-issue" rows="3">Demo text: the aircon is not cold enough.</textarea>
+ <h3>3. Preferred day</h3><div class="grid" id="days"></div><h3>4. Time window</h3><div class="slots" id="slots"><span class="mut">Pick a day first.</span></div><div id="formwrap" class="hide"></div>`;
+ const br=CFG.branches[0];st.br=br;
+ CFG.services.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='opt svc';b.textContent=s;b.onclick=()=>{st.svc=s;sel($('#svcs'),b)};$('#svcs').appendChild(b)});
+ nextOpenDays(br,7).forEach(d=>{const b=document.createElement('button');b.type='button';b.className='opt day';b.textContent=fmtD(d);b.onclick=()=>{st.date=d;sel($('#days'),b);const g=$('#slots');g.innerHTML='';const ds=d.toISOString().slice(0,10);slotsFor(br,d,120).forEach(t=>{const e=pad(+t.slice(0,2)+2)+t.slice(2);const s=document.createElement('button');s.type='button';s.className='opt slot';s.textContent=t12(t)+'-'+t12(e);if(hash(ds+t)%100<30){s.disabled=true}s.onclick=()=>{st.t=t12(t)+'-'+t12(e);sel(g,s);const w=$('#formwrap');w.classList.remove('hide');w.innerHTML=detailsForm();$('#bk-form').onsubmit=ev=>{ev.preventDefault();done();return false}};g.appendChild(s)})};$('#days').appendChild(b)});
+ function done(){if(!st.svc){alert('Demo: please choose a service first.');return}const r=ref(),when=fmtD(st.date)+', '+st.t;const el=$('#confirm');el.classList.remove('hide');
+  el.innerHTML=`<h3>Request received (simulated)</h3><p><b>${r}</b> · ${st.svc} · ${$('#f-make').value} · ${when}</p><div class="track" id="trk"><span class="pill on">Received</span><span class="pill">Reviewed</span><span class="pill">Quote sent (demo)</span><span class="pill">Slot confirmed</span><span class="pill">Ready for collection</span></div><div class="chat" id="wa"></div>`;
+  const wa=$('#wa');addMsg(wa,`Hi, we've received your request for <b>${st.svc}</b> (${$('#f-make').value}). Ref ${r}. We'll send you a quote here; no need to chase us.`,false,'instant · auto-reply');
+  const pills=$$('#trk .pill');[['Reviewed','The workshop has reviewed your request.'],['Quote sent (demo)','Your quote is ready: [link to quote page, demo]. Reply <b>1</b> to accept.'],['Slot confirmed','Booked for '+when+'. We will remind you the day before.'],['Ready for collection','Your vehicle is ready. Thank you!']].forEach((x,i)=>setTimeout(()=>{pills[i+1].classList.add('on');addMsg(wa,x[1],false,'automatic status update')},800*(i+1)));
+  addStaff(r,`${st.svc} · ${$('#f-make').value}`,when,'New - auto-acknowledged','y',true);el.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+seed();({clinic:clinicFlow,tuition:tuitionFlow,workshop:workshopFlow})[CFG.type]();
+</script></body></html>
